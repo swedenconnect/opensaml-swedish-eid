@@ -20,6 +20,8 @@
 
 - When unmarshalling a `SignMessage`, the `MustShow`, `DisplayEntity` and `MimeType` attributes were also matched when they belonged to another namespace. Such attributes are now kept as unknown attributes. See [#128](https://github.com/swedenconnect/opensaml-swedish-eid/issues/128).
 
+- A `SignMessage` with `MustShow="1"` or `MustShow="0"` was written back as `"true"` or `"false"` when marshalled again, which could break a signature over the request. The original form is now kept. See [#129](https://github.com/swedenconnect/opensaml-swedish-eid/issues/129).
+
 ### 2.3.2
 
 **Date:** 2026-10-31

@@ -37,8 +37,8 @@ public class SignMessageMarshaller extends AbstractSAMLObjectMarshaller {
     final SignMessage signMessage = (SignMessage) xmlObject;
 
     if (signMessage.isMustShowXSBoolean() != null) {
-      domElement.setAttributeNS(null, SignMessage.MUST_SHOW_ATTR_NAME,
-          signMessage.isMustShowXSBoolean().getValue().toString());
+      // XSBooleanValue.toString keeps the numeric ("1"/"0") or text ("true"/"false") form that was assigned.
+      domElement.setAttributeNS(null, SignMessage.MUST_SHOW_ATTR_NAME, signMessage.isMustShowXSBoolean().toString());
     }
     if (signMessage.getDisplayEntity() != null) {
       domElement.setAttributeNS(null, SignMessage.DISPLAY_ENTITY_ATTR_NAME, signMessage.getDisplayEntity());
