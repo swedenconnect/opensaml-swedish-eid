@@ -52,10 +52,10 @@ public class AttributeSetImpl implements AttributeSet {
   private String friendlyName;
 
   /** The required attributes for this attribute profile. */
-  private List<AttributeTemplate> requiredAttributes;
+  private List<AttributeTemplate> requiredAttributes = Collections.emptyList();
 
   /** The recommended attributes for this attribute profile. */
-  private List<AttributeTemplate> recommendedAttributes;
+  private List<AttributeTemplate> recommendedAttributes = Collections.emptyList();
 
   /**
    * Default constructor.
