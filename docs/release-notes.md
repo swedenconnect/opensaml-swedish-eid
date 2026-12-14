@@ -24,6 +24,8 @@
 
 - Calling `scopedAttributes(null)` on [SwedishEidAssertionValidationParametersBuilder](https://github.com/swedenconnect/opensaml-swedish-eid/blob/main/src/main/java/se/swedenconnect/opensaml/sweid/saml2/validation/SwedishEidAssertionValidationParametersBuilder.java) turned off the scope check of `orgAffiliation`. The default is now used. See [#131](https://github.com/swedenconnect/opensaml-swedish-eid/issues/131).
 
+- `validateAttributes` of [AttributeSetImpl](https://github.com/swedenconnect/opensaml-swedish-eid/blob/main/src/main/java/se/swedenconnect/opensaml/sweid/saml2/attribute/AttributeSetImpl.java) threw a `NullPointerException` for an attribute set created with the no-arg constructor and no required attributes assigned. See [#132](https://github.com/swedenconnect/opensaml-swedish-eid/issues/132).
+
 ### 2.3.2
 
 **Date:** 2026-10-31

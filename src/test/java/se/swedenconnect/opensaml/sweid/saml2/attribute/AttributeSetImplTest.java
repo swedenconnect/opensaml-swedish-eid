@@ -61,4 +61,24 @@ public class AttributeSetImplTest extends OpenSAMLTestBase {
     AttributeSetConstants.ATTRIBUTE_SET_NATURAL_PERSON_WITH_PERSONAL_ID.validateAttributes(assertion, null);
   }
 
+  @Test
+  void testDefaultConstructor() {
+    final AttributeSetImpl attributeSet = new AttributeSetImpl();
+    attributeSet.setIdentifier("ID-01");
+    attributeSet.setUri("http://www.example.com/ap/1.0/id-01");
+    attributeSet.setFriendlyName("Test set");
+
+    final Assertion assertion = (Assertion) XMLObjectSupport.buildXMLObject(Assertion.DEFAULT_ELEMENT_NAME);
+    assertion.setID("_id");
+    final AttributeStatement statement =
+        (AttributeStatement) XMLObjectSupport.buildXMLObject(AttributeStatement.DEFAULT_ELEMENT_NAME);
+    statement.getAttributes().add(AttributeBuilder.builder(AttributeConstants.ATTRIBUTE_NAME_SN)
+        .value("Kranstege").build());
+    assertion.getAttributeStatements().add(statement);
+
+    Assertions.assertDoesNotThrow(() -> attributeSet.validateAttributes(assertion, null));
+    Assertions.assertEquals(0, attributeSet.getRequiredAttributes().length);
+    Assertions.assertEquals(0, attributeSet.getRecommendedAttributes().length);
+  }
+
 }
