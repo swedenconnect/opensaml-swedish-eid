@@ -16,6 +16,8 @@
 
 - [SADFactory](https://github.com/swedenconnect/opensaml-swedish-eid/blob/main/src/main/java/se/swedenconnect/opensaml/sweid/saml2/signservice/SADFactory.java) now supports EC keys (P-256, P-384 and P-521) for signing the SAD, with the JWT algorithm chosen from the curve. A credential that cannot be used is rejected when the factory is created. See [#126](https://github.com/swedenconnect/opensaml-swedish-eid/issues/126).
 
+- `message(null)` in [SignMessageBuilder](https://github.com/swedenconnect/opensaml-swedish-eid/blob/main/src/main/java/se/swedenconnect/opensaml/sweid/saml2/signservice/build/SignMessageBuilder.java) added an empty `Message` element. It now leaves the `SignMessage` without a message. See [#127](https://github.com/swedenconnect/opensaml-swedish-eid/issues/127).
+
 ### 2.3.2
 
 **Date:** 2026-10-31

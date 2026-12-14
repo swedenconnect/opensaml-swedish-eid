@@ -48,11 +48,15 @@ public class SignMessageBuilder extends AbstractSAMLObjectBuilder<SignMessage> {
    * If the message should be encrypted, use {@link SignMessageEncrypter} after the {@code SignMessage} has been built.
    * </p>
    *
-   * @param message the message to include (in cleartext)
+   * @param message the message to include (in cleartext), or null to remove a previously assigned message
    * @return the builder
    */
   @Nonnull
   public SignMessageBuilder message(@Nullable final String message) {
+    if (message == null) {
+      this.object().setMessage(null);
+      return this;
+    }
     final Message msg = (Message) XMLObjectSupport.buildXMLObject(Message.DEFAULT_ELEMENT_NAME);
     msg.setContent(message);
     this.object().setMessage(msg);
