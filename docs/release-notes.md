@@ -22,6 +22,8 @@
 
 - A `SignMessage` with `MustShow="1"` or `MustShow="0"` was written back as `"true"` or `"false"` when marshalled again, which could break a signature over the request. The original form is now kept. See [#129](https://github.com/swedenconnect/opensaml-swedish-eid/issues/129).
 
+- Calling `scopedAttributes(null)` on [SwedishEidAssertionValidationParametersBuilder](https://github.com/swedenconnect/opensaml-swedish-eid/blob/main/src/main/java/se/swedenconnect/opensaml/sweid/saml2/validation/SwedishEidAssertionValidationParametersBuilder.java) turned off the scope check of `orgAffiliation`. The default is now used. See [#131](https://github.com/swedenconnect/opensaml-swedish-eid/issues/131).
+
 ### 2.3.2
 
 **Date:** 2026-10-31
