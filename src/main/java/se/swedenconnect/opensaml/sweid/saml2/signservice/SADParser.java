@@ -198,8 +198,8 @@ public class SADParser {
      * @param assertion the Assertion holding the sad attribute (as an encoded JWT)
      * @return the validated SAD object
      * @throws SADValidationException for SAD validation errors
-     * @throws IllegalArgumentException if the supplied AuthnRequest does not contain a SADRequest extension, or is
-     *     invalid by other means (e.g., missing LoA)
+     * @throws IllegalArgumentException if the supplied AuthnRequest does not contain a SADRequest extension, or if
+     *     the AuthnRequest or Assertion is invalid by other means (e.g., missing LoA or Issuer)
      * @see #validate(String, String, String, String, String, String, int, String, SADVersion)
      */
     @Nonnull
@@ -241,13 +241,19 @@ public class SADParser {
         logger.info(msg);
         throw new SADValidationException(ErrorCode.NO_SAD_ATTRIBUTE, msg);
       }
+      final String sadJwt = AttributeUtils.getAttributeStringValue(sadAttribute);
+      if (sadJwt == null) {
+        final String msg = String.format("The SAD attribute of assertion '%s' has no value", assertion.getID());
+        logger.info(msg);
+        throw new SADValidationException(ErrorCode.NO_SAD_ATTRIBUTE, msg);
+      }
 
       // Parse the JWT and SAD.
       //
       final SignedJWT signedJwt;
       final SAD sad;
       try {
-        signedJwt = SignedJWT.parse(AttributeUtils.getAttributeStringValue(sadAttribute));
+        signedJwt = SignedJWT.parse(sadJwt);
         final String payload = signedJwt.getPayload().toBase64URL().toString();
         sad = SAD.fromJson(new String(Base64.getUrlDecoder().decode(payload), StandardCharsets.UTF_8));
       }
@@ -288,6 +294,13 @@ public class SADParser {
         throw new IllegalArgumentException(msg);
       }
 
+      final String issuer = assertion.getIssuer() != null ? assertion.getIssuer().getValue() : null;
+      if (issuer == null) {
+        final String msg = String.format("Assertion '%s' does not contain an Issuer", assertion.getID());
+        logger.info(msg);
+        throw new IllegalArgumentException(msg);
+      }
+
       if (sadRequest.getDocCount() == null) {
         throw new IllegalArgumentException("Bad SADRequest - missing DocCount");
       }
@@ -298,7 +311,7 @@ public class SADParser {
       // Now, validate!
       //
       return this.validate(signedJwt, sad, now,
-          assertion.getIssuer().getValue(), /* The IdP entityID = issuer of the SAD. */
+          issuer, /* The IdP entityID = issuer of the SAD. */
           sadRequest.getRequesterID(), /* The requester ID = expected recipient ID of the SAD. */
           AttributeUtils.getAttributeStringValue(subjectAttribute), /* The expected subject name. */
           loa, /* The expected LoA. */

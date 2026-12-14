@@ -205,6 +205,64 @@ public class SADParserTest extends OpenSAMLTestBase {
   }
 
   /**
+   * A sad attribute without a value is reported as a missing SAD.
+   *
+   * @throws Exception for errors
+   */
+  @Test
+  public void testSADAttributeWithoutValue() throws Exception {
+    SADRequest sadRequest = SADRequestBuilder.builder()
+        .id(SAD_REQUEST_ID)
+        .requesterID(SIGNSERVICE_ENTITYID)
+        .signRequestID(SIGN_REQUEST_ID)
+        .docCount(1)
+        .requestedVersion(SADVersion.VERSION_10)
+        .build();
+    AuthnRequest authnRequest = buildAuthnRequest(sadRequest);
+
+    Assertion assertion = buildAssertion(IDP_ENTITYID, LevelOfAssuranceUris.AUTHN_CONTEXT_URI_LOA3);
+    addAttribute(assertion, AttributeConstants.ATTRIBUTE_NAME_PERSONAL_IDENTITY_NUMBER, USER_ID);
+    assertion.getAttributeStatements().get(0).getAttributes().add(
+        AttributeBuilder.builder(AttributeConstants.ATTRIBUTE_NAME_SAD).build());
+
+    SADValidator validator = SADParser.getValidator(this.validationCertificate);
+    SADValidationException e = Assertions.assertThrows(SADValidationException.class, () -> {
+      validator.validate(authnRequest, assertion);
+    });
+    Assertions.assertEquals(ErrorCode.NO_SAD_ATTRIBUTE, e.getErrorCode());
+  }
+
+  /**
+   * An assertion without an Issuer gives an IllegalArgumentException.
+   *
+   * @throws Exception for errors
+   */
+  @Test
+  public void testMissingIssuer() throws Exception {
+    SAD sad = this.getTestSAD();
+    String jwt = this.sadFactory.createJwt(sad);
+
+    SADRequest sadRequest = SADRequestBuilder.builder()
+        .id(SAD_REQUEST_ID)
+        .requesterID(SIGNSERVICE_ENTITYID)
+        .signRequestID(SIGN_REQUEST_ID)
+        .docCount(1)
+        .requestedVersion(SADVersion.VERSION_10)
+        .build();
+    AuthnRequest authnRequest = buildAuthnRequest(sadRequest);
+
+    Assertion assertion = buildAssertion(IDP_ENTITYID, LevelOfAssuranceUris.AUTHN_CONTEXT_URI_LOA3);
+    addAttribute(assertion, AttributeConstants.ATTRIBUTE_NAME_PERSONAL_IDENTITY_NUMBER, USER_ID);
+    addAttribute(assertion, AttributeConstants.ATTRIBUTE_NAME_SAD, jwt);
+    assertion.setIssuer(null);
+
+    SADValidator validator = SADParser.getValidator(this.validationCertificate);
+    Assertions.assertThrows(IllegalArgumentException.class, () -> {
+      validator.validate(authnRequest, assertion);
+    });
+  }
+
+  /**
    * Test parse errors of the SAD JWT.
    *
    * @throws Exception for errors
