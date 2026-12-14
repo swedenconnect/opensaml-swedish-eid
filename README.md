@@ -6,7 +6,7 @@
 
 OpenSAML extensions for the Swedish eID Framework
 
---
+---
 
 This open source package is an extension to OpenSAML that offers interfaces and classes for the Swedish eID Framework,
 see https://github.com/swedenconnect/technical-framework.
