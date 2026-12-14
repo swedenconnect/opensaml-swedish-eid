@@ -55,4 +55,18 @@ public class SignMessageBuilderTest extends OpenSAMLTestBase {
     Assertions.assertNull(msg.getMimeType());
   }
 
+  @Test
+  public void testNullMessage() throws Exception {
+    final SignMessage msg = SignMessageBuilder.builder()
+        .message(null)
+        .build();
+    Assertions.assertNull(msg.getMessage());
+
+    final SignMessage msg2 = SignMessageBuilder.builder()
+        .message("This is the sign message")
+        .message(null)
+        .build();
+    Assertions.assertNull(msg2.getMessage());
+  }
+
 }
