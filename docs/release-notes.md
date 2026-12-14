@@ -10,7 +10,7 @@
 
 ### 2.3.3
 
-**Date:** _not yet released_
+**Date:** 2026-12-14
 
 - SAD validation in [SADParser](https://github.com/swedenconnect/opensaml-swedish-eid/blob/main/src/main/java/se/swedenconnect/opensaml/sweid/saml2/signservice/SADParser.java) threw a `NullPointerException` when the `sad` attribute had no value or the assertion had no `Issuer`. See [#125](https://github.com/swedenconnect/opensaml-swedish-eid/issues/125).
 
