@@ -58,13 +58,15 @@ public class SignMessageUnmarshaller extends AbstractSAMLObjectUnmarshaller {
       throws UnmarshallingException {
     final SignMessage signMessage = (SignMessage) samlObject;
 
-    if (attribute.getLocalName().equals(SignMessage.MUST_SHOW_ATTR_NAME)) {
+    if (attribute.getNamespaceURI() == null && SignMessage.MUST_SHOW_ATTR_NAME.equals(attribute.getLocalName())) {
       signMessage.setMustShow(XSBooleanValue.valueOf(attribute.getValue()));
     }
-    else if (attribute.getLocalName().equals(SignMessage.DISPLAY_ENTITY_ATTR_NAME)) {
+    else if (attribute.getNamespaceURI() == null
+        && SignMessage.DISPLAY_ENTITY_ATTR_NAME.equals(attribute.getLocalName())) {
       signMessage.setDisplayEntity(attribute.getValue());
     }
-    else if (attribute.getLocalName().equals(SignMessage.MIME_TYPE_ATTR_NAME)) {
+    else if (attribute.getNamespaceURI() == null
+        && SignMessage.MIME_TYPE_ATTR_NAME.equals(attribute.getLocalName())) {
       signMessage.setMimeType(attribute.getValue());
     }
     else {

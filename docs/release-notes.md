@@ -18,6 +18,8 @@
 
 - `message(null)` in [SignMessageBuilder](https://github.com/swedenconnect/opensaml-swedish-eid/blob/main/src/main/java/se/swedenconnect/opensaml/sweid/saml2/signservice/build/SignMessageBuilder.java) added an empty `Message` element. It now leaves the `SignMessage` without a message. See [#127](https://github.com/swedenconnect/opensaml-swedish-eid/issues/127).
 
+- When unmarshalling a `SignMessage`, the `MustShow`, `DisplayEntity` and `MimeType` attributes were also matched when they belonged to another namespace. Such attributes are now kept as unknown attributes. See [#128](https://github.com/swedenconnect/opensaml-swedish-eid/issues/128).
+
 ### 2.3.2
 
 **Date:** 2026-10-31
