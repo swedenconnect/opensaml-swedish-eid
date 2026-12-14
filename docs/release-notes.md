@@ -14,6 +14,8 @@
 
 - SAD validation in [SADParser](https://github.com/swedenconnect/opensaml-swedish-eid/blob/main/src/main/java/se/swedenconnect/opensaml/sweid/saml2/signservice/SADParser.java) threw a `NullPointerException` when the `sad` attribute had no value or the assertion had no `Issuer`. See [#125](https://github.com/swedenconnect/opensaml-swedish-eid/issues/125).
 
+- [SADFactory](https://github.com/swedenconnect/opensaml-swedish-eid/blob/main/src/main/java/se/swedenconnect/opensaml/sweid/saml2/signservice/SADFactory.java) now supports EC keys (P-256, P-384 and P-521) for signing the SAD, with the JWT algorithm chosen from the curve. A credential that cannot be used is rejected when the factory is created. See [#126](https://github.com/swedenconnect/opensaml-swedish-eid/issues/126).
+
 ### 2.3.2
 
 **Date:** 2026-10-31
