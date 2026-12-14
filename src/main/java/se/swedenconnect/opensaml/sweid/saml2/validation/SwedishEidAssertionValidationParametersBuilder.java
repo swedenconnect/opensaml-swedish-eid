@@ -86,14 +86,18 @@ public class SwedishEidAssertionValidationParametersBuilder
         this.addStaticParameter(SAML2AssertionValidationParameters.SC_VALID_IN_RESPONSE_TO, expectedInResponseTo);
       }
     }
-    this.addStaticParameterIfMissing(SwedishEidAttributeStatementValidator.SCOPED_ATTRIBUTES,
-        Collections.singletonList(AttributeConstants.ATTRIBUTE_NAME_ORG_AFFILIATION));
+    // A null value is treated as not assigned, so that the default applies.
+    if (this.getStaticParameter(SwedishEidAttributeStatementValidator.SCOPED_ATTRIBUTES) == null) {
+      this.addStaticParameter(SwedishEidAttributeStatementValidator.SCOPED_ATTRIBUTES,
+          Collections.singletonList(AttributeConstants.ATTRIBUTE_NAME_ORG_AFFILIATION));
+    }
 
     return super.build();
   }
 
   /**
-   * Assigns the names of the attributes that are "scoped". If not assigned, {@code orgAffiliation} is used.
+   * Assigns the names of the attributes that are "scoped". If not assigned, or if {@code null} is passed,
+   * {@code orgAffiliation} is used. To turn off the scope check, pass an empty collection.
    *
    * @param attributes the attribute names of scoped attributes
    * @return the builder
